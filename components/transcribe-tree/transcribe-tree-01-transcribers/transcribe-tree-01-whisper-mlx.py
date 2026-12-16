@@ -39,7 +39,7 @@ def should_consider(path: Path) -> bool:
 def already_processed(path: Path) -> bool:
     return (path.with_suffix(MARKER_EXT)).exists()
 
-def run_whisper(path: Path) -> None:
+def process_media(path: Path) -> None:
     out = path.with_suffix(".json")
     try:
 
@@ -105,8 +105,8 @@ def process_tree(root: str) -> None:
         if already_processed(file_path):
             continue
 
-        print(f"Processing '{file_path}' with Whisper...")
-        run_whisper(file_path)
+        print(f"Processing '{file_path}' media...")
+        process_media(file_path)
         print()  # end the \r line
 
 def main(argv: list[str]) -> int:
