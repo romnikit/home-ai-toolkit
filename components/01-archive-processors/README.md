@@ -1,14 +1,19 @@
 
-# whisper-mlx based media scanner.
+# Media archive processing pipeline.
 
-## Needed tool to be installed.
+    This folder is the root for the set of components that can form multi-stage media archive processing pipeline.
+    Folder itself contains few environment setup scripts. They are intended to setup Python virtual environment and
+    install tools relevant to some implementation of the processing pipeline.
 
-    brew install pyenv ffmpeg
+        setup-env-whisper-mlx.sh
 
-## Setup of the environment.
+            Historically the basic script intended to setup whisper-mlx based media processing with the optional ollama
+            instlltion intended for the later stage processing (like summary).
 
-    1. These components are just components.
-       Please look into `../pipelines` for the complete pipeline example.
+        setup-env-mlx-audio.sh
 
-       But here we provide relevant `./setup-env-*.sh` scripts.
-       These script created environments under ~/.pyenv/envs/*
+            mlx-audio - based environment setup. Stage 1 is currently relying on MistralAI model giving really
+            good media transcribation. Ollama is commented out but appropriate code is present so ollama-based processing
+            on stage 2 requires only 2 lines to be uncommented.
+
+       These script created environments under ~/.pyenv/envs/* so they can be reused.

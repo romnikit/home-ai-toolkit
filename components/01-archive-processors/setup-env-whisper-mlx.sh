@@ -12,7 +12,9 @@ python3 -m venv $PYTHON_PATH
 source "$PYTHON_PATH/bin/activate"
 
 # MLX whisper, Ollama for post-processing.
-pip install -U pip mlx-whisper
+pip install -U pip
+pip install -U mlx-whisper
+pip install -U mlx-audio
 pip install -U ollama
 
 # Also this may be needed.
