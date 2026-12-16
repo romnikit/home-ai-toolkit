@@ -48,9 +48,7 @@ def run_whisper(path: Path) -> None:
             str(path),
             path_or_hf_repo="mlx-community/whisper-large-v3-turbo",
             #path_or_hf_repo="mlx-community/whisper-large-v3-mlx",
-            initial_prompt = (
-                "Keep sentences as short as possible. Use clean punctuation."
-            ),
+            initial_prompt=None,
             condition_on_previous_text=False,
             temperature=(0.0, 0.2, 0.4, 0.6),
             compression_ratio_threshold=2.4,
