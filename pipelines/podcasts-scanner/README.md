@@ -1,14 +1,14 @@
 # Podcasts scanner.
 
 The approach is:
-
-- Setup Python virtual environment under ~/.pyenv/envs/...
-- Download selected podcasts (scan only last year, tune if re-scan is needed).
+- Setup packages for media processing like ffmpeg.
+- Setup Python environment with mlx-audio under ~/.pyenv/envs/...
 - Transcribe relevant media files (into .json).
-- Extract text information into .txt files with the same names.
+- Grab the transcribed text from .json files and form .txt emitting one line per each extracted sentence
+  so later things like knowledge base can be built.
 
 Expected results:
-- .txt files on the podcasts volume ready to be searched by any indexing engine 'right now'.
-- .json files containing more information in accordance to Whisperer approach.
+- .json files containing transcribed content / metadata for supported medias.
+- .txt files on the podcast episodes, one line per sentence.
 
-Further embedding / query / agentic interface is outside of this regular pipeline.
+Please note, implementation aspects may change including used models.
