@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# This process is based on the podcast RSS documents distributed through sites like https://metacast.app/
+
 # Podcasts downloading script for the list of selected podcasts (sample):
 # npx podcast-dl --include-meta --include-episode-meta --include-episode-transcripts --url <url> --out-dir './.../{{podcast_title}}'
 
