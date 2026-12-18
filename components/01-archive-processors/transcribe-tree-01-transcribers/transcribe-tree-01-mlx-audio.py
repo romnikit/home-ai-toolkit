@@ -31,6 +31,12 @@ TRANSCRIBING_MODEL = "flo5k5/Voxtral-Mini-4B-Realtime-2602-MLX-6bit"
 # https://huggingface.co/mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16
 #TRANSCRIBING_MODEL = "mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16"
 
+JSON_TEMPLATE = {
+    "text": "",
+    "engine_version": "2026-12-18",
+    "model_url": "https://huggingface.co/flo5k5/Voxtral-Mini-4B-Realtime-2602-MLX-6bit",
+}
+
 # List of the extensions to include (only known to be supported media types).
 INCLUDE = {
     "mp3", "ogg", "wav", "m4a", "m4b", "aac",
@@ -131,7 +137,7 @@ def process_media(path: Path) -> None:
         session = model.create_streaming_session(
             transcription_delay_ms=2400, max_tokens=sys.maxsize)
 
-        payload = {"text": ""}
+        payload = JSON_TEMPLATE
         # Generous cap so lookahead bursts never fall behind
         max_tokens_per_step = max(256, int(DEFAULT_CHUNK_MS * 32 / 1000))
 
