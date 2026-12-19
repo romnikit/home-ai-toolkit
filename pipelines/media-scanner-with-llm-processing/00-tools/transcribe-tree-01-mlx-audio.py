@@ -54,7 +54,7 @@ EXCLUDE = {
 MARKER_EXT = ".json"
 
 # Can be defined as "en","nl","ru" and many others (see 'mlx_whisper' output).
-LANGUAGE = "ru"
+# LANGUAGE = "ru"
 
 # Load once at module level (or inside a class / @functools.lru_cache)
 _MODEL = None
