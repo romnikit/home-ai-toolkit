@@ -13,7 +13,6 @@ from pathlib import Path
 
 import mlx.core as mx
 import mlx_audio.stt
-#from mlx_audio.stt import load
 from silero_vad import load_silero_vad, VADIterator
 
 # Toggle between VAD-chunked generate() (for Whisper/TheWhisper)
@@ -118,7 +117,7 @@ def stream_audio_file(
         "-nostdin",
         "-loglevel", "error",
         "-i", file_path,
-        "-af", "highpass=f=200,lowpass=f=3000,afftdn=nf=-25",   # Strip rumble, his
+        "-af", "highpass=f=180,lowpass=f=3800,afftdn=nf=-25",   # Strip rumble, his
         "-f", "f32le",                                          # 32-bit float little-endian PCM
         "-acodec", "pcm_f32le",
         "-ac", "1",                                             # Downmix to mono

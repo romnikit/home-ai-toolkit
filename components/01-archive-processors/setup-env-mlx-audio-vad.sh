@@ -14,7 +14,8 @@ source "$PYTHON_PATH/bin/activate"
 # mlx-audio, Silero VAD and optional Ollama for post-processing.
 pip install -U pip
 pip install -U mlx-audio
-pip install -U onnxruntime
+pip install -U silero-vad torch onnxruntime
+
 # pip install -U ollama
 
 # Also this may be needed.
