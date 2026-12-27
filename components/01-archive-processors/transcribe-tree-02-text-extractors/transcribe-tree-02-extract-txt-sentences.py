@@ -47,10 +47,14 @@ def check_has_txt(base_name: str) -> bool:
 # ------------------------------------------------
 #
 
-# Capitalize first letter of the string.
-def capitalize_first(s: str) -> str:
+# Normalise sentence (Capitalize first letter, strip, remove extra dots at the end.
+def normalize_sentence(s: str) -> str:
     s = s.strip()
-    return s[:1].upper() + s[1:] if s else s
+    if not s:
+        return s
+    # Collapse 2+ trailing dots (and/or Unicode ellipsis) into a single period
+    s = re.sub(r'[.…]{2,}$|…$', '.', s)
+    return s[:1].upper() + s[1:]
 
 def process_transcript(segments: list):
 
@@ -268,7 +272,7 @@ def split_sentences(text: str) -> list[str]:
 
     # Recover protected dots.
     sentences = [
-        capitalize_first(part.replace(_DOT, ".").strip())
+        normalize_sentence(part.replace(_DOT, ".").strip())
         for part in parts
         if part.strip()
     ]
