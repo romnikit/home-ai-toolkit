@@ -23,7 +23,7 @@
 # Investment. Markets review / analysis.
 
     # Macro Voices.
-    # $PODCAST_DL --after $AFTER_DATE $COMMON_OPTIONS --url https://feeds.feedburner.com/MacroVoices --out-dir './investment.analysis/{{podcast_title}}'
+    $PODCAST_DL --after $AFTER_DATE $COMMON_OPTIONS --url https://feeds.feedburner.com/MacroVoices --out-dir './investment.analysis/{{podcast_title}}'
 
     # The Compound and Friends.
     $PODCAST_DL --after $AFTER_DATE $COMMON_OPTIONS --url https://feeds.megaphone.fm/TCP4771071679 --out-dir './investment.analysis/{{podcast_title}}'
