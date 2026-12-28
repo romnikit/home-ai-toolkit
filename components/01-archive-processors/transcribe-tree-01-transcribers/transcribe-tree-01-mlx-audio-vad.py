@@ -43,7 +43,7 @@ TRANSCRIBING_MODEL = "enconvo/thewhisper-large-v3-turbo-8bit-mlx"
 
 JSON_TEMPLATE = {
     "text": "",
-    "engine_version": "2026-12-27",
+    "engine_version": "2026-12-28",
     "model_url": TRANSCRIBING_MODEL_URL,
 }
 
