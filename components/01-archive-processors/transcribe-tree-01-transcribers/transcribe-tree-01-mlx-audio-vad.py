@@ -120,7 +120,7 @@ def stream_audio_file(
         "-nostdin",
         "-loglevel", "error",
         "-i", file_path,
-        "-af", "highpass=f=160,lowpass=f=4000,afftdn=nf=-30",   # Strip rumble, his
+        "-af", "highpass=f=160,lowpass=f=4000,afftdn=nf=-31",   # Strip rumble, his
         "-f", "f32le",                                          # 32-bit float little-endian PCM
         "-acodec", "pcm_f32le",
         "-ac", "1",                                             # Downmix to mono
