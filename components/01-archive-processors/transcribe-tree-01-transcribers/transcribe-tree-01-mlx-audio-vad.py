@@ -19,8 +19,11 @@ from silero_vad import load_silero_vad, VADIterator
 # and native streaming session (for Voxtral Realtime).
 USE_VAD_CHUNKING = True
 
-TRANSCRIBING_MODEL_URL = "https://huggingface.co/flo5k5/Voxtral-Mini-4B-Realtime-2602-MLX-6bit"
-TRANSCRIBING_MODEL = "flo5k5/Voxtral-Mini-4B-Realtime-2602-MLX-6bit"
+TRANSCRIBING_MODEL_URL = "https://huggingface.co/enconvo/thewhisper-large-v3-turbo-8bit-mlx"
+TRANSCRIBING_MODEL = "enconvo/thewhisper-large-v3-turbo-8bit-mlx"
+
+#TRANSCRIBING_MODEL_URL = "https://huggingface.co/flo5k5/Voxtral-Mini-4B-Realtime-2602-MLX-6bit"
+#TRANSCRIBING_MODEL = "flo5k5/Voxtral-Mini-4B-Realtime-2602-MLX-6bit"
 
 #TRANSCRIBING_MODEL = "mlx-community/whisper-large-v3-turbo-asr-fp16"
 #TRANSCRIBING_MODEL = "mlx-community/whisper-large-v3-asr-fp16"
@@ -172,7 +175,9 @@ def _transcribe_vad_buffer(ts_model, samples_list: list[np.ndarray], prev_text: 
         audio,
         language=LANGUAGE,
         temperature=0.0,
-        initial_prompt=prev_text[-200:] if prev_text else None,
+        initial_prompt=None,
+        condition_on_previous_text=False,
+        # initial_prompt=prev_text[-200:] if prev_text else None,
     )
     mx.clear_cache()
     return result.text.strip()
