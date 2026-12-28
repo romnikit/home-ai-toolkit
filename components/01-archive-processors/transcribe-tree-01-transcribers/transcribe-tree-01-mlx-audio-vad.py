@@ -25,6 +25,9 @@ TRANSCRIBING_MODEL = "enconvo/thewhisper-large-v3-turbo-8bit-mlx"
 #TRANSCRIBING_MODEL_URL = "https://huggingface.co/flo5k5/Voxtral-Mini-4B-Realtime-2602-MLX-6bit"
 #TRANSCRIBING_MODEL = "flo5k5/Voxtral-Mini-4B-Realtime-2602-MLX-6bit"
 
+#TRANSCRIBING_MODEL_URL = "https://huggingface.co/mlx-community/Qwen3-ASR-1.7B-4bit"
+#TRANSCRIBING_MODEL = "mlx-community/Qwen3-ASR-1.7B-4bit"
+
 #TRANSCRIBING_MODEL = "mlx-community/whisper-large-v3-turbo-asr-fp16"
 #TRANSCRIBING_MODEL = "mlx-community/whisper-large-v3-asr-fp16"
 
@@ -68,7 +71,7 @@ DEFAULT_SAMPLE_RATE = 16000
 DEFAULT_CHUNK_MS = 10000          # Used when USE_VAD_CHUNKING = False
 VAD_WINDOW_SAMPLES = 512          # Silero VAD requires 512 samples (32ms) at 16kHz
 VAD_WINDOW_MS = 32
-MAX_UTTERANCE_SEC = 28            # Cap below Whisper's 30s native window
+MAX_UTTERANCE_SEC = 88            # Cap below Whisper's 30s native window
 
 # Load models once.
 _TS_MODEL = None
@@ -82,8 +85,8 @@ def get_vad_model() -> VADIterator:
             vad_model,
             sampling_rate=DEFAULT_SAMPLE_RATE,
             threshold=0.70,                # Probability of being speech.
-            min_silence_duration_ms=400,   # Cut after so many ms of silence.
-            speech_pad_ms=150,             # Keep so many ms padding around speech
+            min_silence_duration_ms=600,   # Cut after so many ms of silence.
+            speech_pad_ms=200,             # Keep so many ms padding around speech
         )
     return _VAD_MODEL
 
@@ -120,7 +123,7 @@ def stream_audio_file(
         "-nostdin",
         "-loglevel", "error",
         "-i", file_path,
-        "-af", "highpass=f=160,lowpass=f=4000,afftdn=nf=-31",   # Strip rumble, his
+        "-af", "highpass=f=155,lowpass=f=4200,afftdn=nf=-31",   # Strip rumble, his
         "-f", "f32le",                                          # 32-bit float little-endian PCM
         "-acodec", "pcm_f32le",
         "-ac", "1",                                             # Downmix to mono
